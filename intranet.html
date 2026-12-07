@@ -27,6 +27,38 @@ h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}
 <body>
 
 <style>
+.login{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#0b0e18;color:#e9ecf2}
+.login.off{display:none}
+.lart{position:relative;overflow:hidden}.lart svg{position:absolute;inset:0;width:100%;height:100%}
+.lart p{position:absolute;left:clamp(24px,5vw,64px);bottom:clamp(24px,6vh,64px);margin:0;max-width:30ch;font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.lform{background:#fff;color:#15171b;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,80px)}
+.lform h1{font-size:26px;font-weight:800;margin-bottom:6px}
+.lform label{display:block;font-size:13px;font-weight:600;color:#4a515c;margin:26px 0 6px}
+.lform input{width:100%;height:48px;border:1px solid #d6d9df;border-radius:10px;padding:0 14px;font:16px Pretendard,sans-serif}
+.lform input:focus{outline:2px solid #2350d0;outline-offset:1px}
+.tag{width:100%;height:52px;margin-top:12px;border:0;border-radius:10px;background:#2350d0;color:#fff;font:700 16px Pretendard,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.lerr{min-height:1.6em;margin:12px 0 0;font-size:14px;color:#c62a22}
+.lhint{margin-top:28px;padding-top:18px;border-top:1px solid #e6e8ec;font-size:13px;color:#6a717c;line-height:1.7}
+.lhint code{background:#f1f3f6;border-radius:5px;padding:1px 6px;font-size:13px}
+.lout{font-size:13px;color:#6a717c;margin-top:auto;padding-top:24px}.lout a{color:#2350d0}
+.scan{animation:scan 1.1s ease-in-out}@keyframes scan{0%{box-shadow:inset 0 0 0 0 #fff4}50%{box-shadow:inset 0 0 0 30px #fff2}100%{box-shadow:none}}
+@media(max-width:760px){.login{grid-template-columns:1fr;grid-template-rows:200px auto;overflow-y:auto}.lart p{font-size:20px}}
+</style>
+<div class="login" id="login">
+ <div class="lart" aria-hidden="true"><svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1c"/><stop offset=".7" stop-color="#1d2650"/><stop offset="1" stop-color="#3a3560"/></linearGradient><pattern id="lw" width="14" height="13" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="8" height="6" fill="#ffd9a0" opacity=".45"/></pattern></defs><rect width="800" height="900" fill="url(#lsky)"/><rect x="330" y="120" width="140" height="560" fill="#1b2b63"/><rect x="330" y="120" width="140" height="560" fill="url(#lw)"/><rect x="330" y="120" width="140" height="13" fill="#ff5a4f" opacity=".0"/><rect x="0" y="680" width="800" height="220" fill="#04060d"/><rect x="330" y="681" width="140" height="219" fill="#0a0f1e" opacity=".9"/><rect x="380" y="760" width="10" height="7" fill="#e0261e" opacity=".8"/><g fill="#141c3e"><rect x="40" y="520" width="120" height="160"/><rect x="180" y="460" width="110" height="220"/><rect x="510" y="480" width="120" height="200"/><rect x="650" y="540" width="130" height="140"/></g></svg><p>오늘도 무사히<br>돌아오십시오.</p></div>
+ <form class="lform" id="lform" autocomplete="off">
+  <div style="display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.08em"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 27H2Z" fill="#15171b"/><path d="M15 12 21 27H9Z" fill="#2350d0"/></svg>ABYSS</div>
+  <h1 style="margin-top:28px">임직원 그룹웨어</h1>
+  <p style="margin:0;color:#6a717c;font-size:15px">사번을 입력하고 사원증을 태그하십시오.</p>
+  <label for="sabun">사번</label>
+  <input id="sabun" inputmode="text" placeholder="예: 2026-00000" autocapitalize="off" spellcheck="false">
+  <button class="tag" type="submit" id="tagBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.4"/><path d="M14 10h4M14 14h3"/></svg>사원증 태그</button>
+  <p class="lerr" id="lerr" role="alert"></p>
+  <div class="lhint">방문객 체험용 사번은 <code>2026-30917</code> 입니다. (용지7팀 서이원)<br>외부망에서 접속하셨습니다. 접속 기록은 대표이사 비서실로 전송됩니다.</div>
+  <div class="lout"><a href="https://devgyk0905-sudo.github.io/abyss-corp/">← ㈜어비스 코퍼레이션 홈페이지</a></div>
+ </form>
+</div>
+<style>
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:60px;padding:0 18px;background:var(--top);color:var(--topink);border-bottom:1px solid var(--line);transition:background .6s,color .6s}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.08em;flex:none}
 .brand small{font-weight:500;letter-spacing:0;font-size:13px;opacity:.7}
@@ -67,12 +99,13 @@ main{padding:clamp(18px,3vw,32px);max-width:1280px;width:100%}
 .ph{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .ph h1{font-size:26px;font-weight:800}
 @media(max-width:860px){.shell{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:60px;z-index:20}.me,.side .foot{display:none}.side a{flex:none}.side{height:auto}}
+#logoutM{display:none}@media(max-width:860px){#logoutM{display:flex}}
 </style>
 <div class="shell">
  <nav class="side" aria-label="메뉴">
   <div class="me"><div class="av" id="av">서</div><div><b id="meName">서이원</b><span id="meDept">용지개발본부 용지7팀 · 사원</span></div></div>
-  <a href="#home">홈</a><a href="#approval">전자결재<i id="apCnt">1</i></a><a href="#board">게시판</a><a href="#calendar">일정</a><a href="#org">조직도</a><a href="#meal">식단</a><a href="#hr">인사·근태</a>
-  <div class="foot">웹소설 설정용 가상 그룹웨어입니다. 사번·입사일·게시글 등 세부 항목은 임시 설정입니다.</div>
+  <a href="#home">홈</a><a href="#approval">전자결재<i id="apCnt">1</i></a><a href="#board">게시판</a><a href="#calendar">일정</a><a href="#org">조직도</a><a href="#meal">식단</a><a href="#hr">인사·근태</a><a href="#home" id="logoutM">로그아웃</a>
+  <div class="foot"><button class="btn" id="logout" style="width:100%;margin-bottom:12px">로그아웃</button>웹소설 설정용 가상 그룹웨어입니다. 사번·입사일·게시글 등 세부 항목은 임시 설정입니다.</div>
  </nav>
  <main id="main" tabindex="-1"></main>
 </div>
@@ -244,7 +277,18 @@ $('#q').addEventListener('input',e=>{const v=e.target.value.trim(),box=$('#sres'
 /* 시계 */
 const ck=$('#clock');const tick=()=>{const d=new Date();ck.textContent=ymd(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+(A==='mes'&&d.getSeconds()%13===0?' · 33F':'')};tick();setInterval(tick,1000);
 addEventListener('hashchange',render);
-setAcct(A,0);
+let inn=false;try{inn=sessionStorage.getItem('abyssIn')==='1'}catch(e){}
+const L=$('#login'),err=$('#lerr');
+if(inn){L.classList.add('off');setAcct(A,0)}else{setAcct('emp',0);setTimeout(()=>$('#sabun').focus(),50)}
+const BAD=['등록되지 않은 사번입니다.','이 사번은 1998년에 퇴직 처리되었습니다.','사원증이 인식되지 않습니다. 사원증 사진과 얼굴이 다릅니다.','이 사번의 소유자는 현재 현장에 있습니다. 복귀 후 다시 시도하십시오.'];let bi=0;
+$('#lform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sabun').value.trim().replace(/\s/g,'');let a=null;
+ if(/^2026-?30917$/.test(v)||v==='서이원')a='emp';else if(/^(M-?0000|메시아)$/i.test(v))a='mes';
+ if(!v){err.textContent='사번을 입력하십시오.';return}
+ if(!a){err.textContent=BAD[bi++%BAD.length];return}
+ err.textContent='';const t=$('#tagBtn');t.classList.remove('scan');void t.offsetWidth;t.classList.add('scan');t.lastChild.textContent=a==='mes'?'인장 확인 중':'태그 확인 중';
+ setTimeout(()=>{try{sessionStorage.setItem('abyssIn','1')}catch(e){}L.classList.add('off');t.lastChild.textContent='사원증 태그';location.hash='#home';setAcct(a,1)},RM?0:900)});
+const lo=()=>{try{sessionStorage.removeItem('abyssIn')}catch(e){}$('#sabun').value='';err.textContent=A==='mes'?'로그아웃되었습니다. 메시아님은 로그아웃하셔도 회사를 떠나신 것이 아닙니다.':'로그아웃되었습니다.';L.classList.remove('off');setTimeout(()=>$('#sabun').focus(),50)};
+$('#logout').addEventListener('click',lo);$('#logoutM').addEventListener('click',e=>{e.preventDefault();lo()});
 }
 </script>
 </body>
