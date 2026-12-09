@@ -104,7 +104,7 @@ main{padding:clamp(18px,3vw,32px);max-width:1280px;width:100%}
 <div class="shell">
  <nav class="side" aria-label="메뉴">
   <div class="me"><div class="av" id="av">서</div><div><b id="meName">서이원</b><span id="meDept">용지개발본부 용지7팀 · 사원</span></div></div>
-  <a href="#home">홈</a><a href="#approval">전자결재<i id="apCnt">1</i></a><a href="#board">게시판</a><a href="#calendar">일정</a><a href="#org">조직도</a><a href="#meal">식단</a><a href="#hr">인사·근태</a><a href="#home" id="logoutM">로그아웃</a>
+  <a href="#home">홈</a><a href="#approval">전자결재<i id="apCnt">1</i></a><a href="#board">게시판</a><a href="#calendar">일정</a><a href="#org">조직도</a><a href="#floors">층별 안내</a><a href="#meal">식단</a><a href="#hr">인사·근태</a><a href="#home" id="logoutM">로그아웃</a>
   <div class="foot"><button class="btn" id="logout" style="width:100%;margin-bottom:12px">로그아웃</button>웹소설 설정용 가상 그룹웨어입니다. 사번·입사일·게시글 등 세부 항목은 임시 설정입니다.</div>
  </nav>
  <main id="main" tabindex="-1"></main>
@@ -161,6 +161,36 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--bg)}
 .modal>div{background:var(--card);color:var(--ink);border-radius:16px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px #0006}
 .modal h3{font-size:18px;margin-bottom:10px}.modal .act{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<style>
+.otop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.odiv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.obot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.ob{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ob.dark{background:light-dark(#16181d,#0b0c0f);color:#e9e5dc;border-color:#2a2c33}.ob.dark .oh span,.ob.dark .lk{color:#9a958b}
+.ob.void{background:repeating-linear-gradient(135deg,var(--card) 0 10px,var(--bg) 10px 20px)}
+.oh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin-bottom:6px}.oh b{font-size:16px}.oh span{font-size:12px;color:var(--mut)}.oh em{margin-left:auto}
+.ob ul{list-style:none;margin:0;padding:0;font-size:14px}.ob li{padding:5px 0;border-top:1px solid var(--line)}.ob li:first-child{border-top:0}
+.ob.dark li{border-color:#2a2c33}
+em.pill{font-style:normal}a.btn{color:inherit;display:inline-flex;align-items:center}
+.lk{color:var(--mut);font-size:13px}.lk::before{content:"🔒︎ ";filter:grayscale(1)}
+.ob.big{border:1.5px solid var(--ac);padding:18px 20px}
+.ycols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ycols.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.yc{background:var(--bg);border-radius:10px;padding:12px 14px}.yc.me3{box-shadow:0 0 0 1.5px var(--ac) inset}
+.yh{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.yc p{margin:2px 0 8px}
+.yc ul{list-style:none;margin:0;padding:0;font-size:14px}.yc li{padding:6px 0;border-top:1px dashed var(--line)}.yc li span{display:block;font-size:13px;color:var(--mut)}
+.t7 b{color:var(--ac)}
+@media(max-width:1080px){.otop,.odiv{grid-template-columns:repeat(2,minmax(0,1fr))}.obot{grid-template-columns:1fr}}
+@media(max-width:640px){.otop,.odiv,.ycols,.ycols.two{grid-template-columns:1fr}}
+.fl2{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.bld{display:flex;flex-direction:column;gap:3px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;position:sticky;top:76px}
+.bld i{display:block;height:16px;border-radius:2px;background:var(--line)}
+.bld .n{background:light-dark(#c9d3ea,#2b3550)}.bld .b{background:light-dark(#8fa6e0,#3c5296)}.bld .a{background:light-dark(#4d6fd0,#5674d6)}.bld .s{background:#2a2f45}.bld .ex{background:#111}
+.bld .gnd{margin-bottom:10px;box-shadow:0 8px 0 -4px #6b6f78}.bld .unk{background:repeating-linear-gradient(90deg,#111 0 4px,var(--red) 4px 6px);opacity:.6}
+.sg{display:inline-block;min-width:3.2em;text-align:center;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--bg)}
+.sg.b{background:#e3e9fb;color:#2350d0}.sg.a{background:#2350d0;color:#fff}.sg.s{background:#2a2f45;color:#fff}.sg.ex{background:#111;color:#e0261e}
+td.no{color:var(--red)}tr.ghost td{opacity:.45;filter:blur(.3px)}
+@media(max-width:640px){.fl2{grid-template-columns:1fr}.bld{display:none}}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><div id="mB"></div><div class="act" id="mA"></div></div></div>
 
@@ -243,13 +273,52 @@ let tab='공지';
 function board(){const tabs=['공지','자유','경조사'].concat(A==='mes'?['이사회 자료실']:[]);if(!tabs.includes(tab))tab='공지';
  return `<div class="ph"><h1>게시판</h1></div><div class="card"><div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===tab}" data-tab="${t}">${t}</button>`).join('')}</div>${BD[tab].map((b,i)=>`<details class="post" id="p-${i}"><summary style="cursor:pointer;list-style:none"><span class="pill k">${b[0]}</span> <b style="margin-left:6px">${b[1]}</b><span class="sm" style="float:right">${dd(-i)}</span></summary>${b[2]}${b[3].length?`<ul class="cmt">${b[3].map(c=>c[0]?`<li><b>${c[0]}</b> ${c[1]}</li>`:`<li class="del">${c[1]}</li>`).join('')}</ul>`:''}</details>`).join('')}</div>`}
 function calendar(){return `<div class="ph"><h1>일정</h1><span class="sm">${ymd(mon)} 주간</span></div><div class="week">${dayN.map((n,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return `<div class="day ${i===dow?'today':''}"><h3>${n} <span class="sm">${d.getMonth()+1}/${d.getDate()}</span></h3>${evFor(i).map(e=>`<div class="e ${e[2]||''}"><b>${e[0]}</b>${e[1]}</div>`).join('')}</div>`}).join('')}</div>`}
-function org(){const exec=A==='mes'?`<li><span class="n"><b>대표이사</b> ■̦̜̳̮̓͊́■̫̘̠■̭̯̥</span><ul class="tree"><li><span class="n">대표이사 비서실 · 비서실장</span></li><li><span class="n">용지개발본부 (직속)</span></li></ul></li><li><span class="n"><b>이사회</b> 사내이사 5 · 사외이사 6</span><ul class="tree"><li><span class="n">경영총괄</span></li><li><span class="n">재무총괄</span></li><li><span class="n">전략총괄 · 윤사현</span></li><li><span class="n">건설·인프라총괄</span></li><li><span class="n">사내이사 · 메시아 <span class="pill">본인</span></span></li><li><span class="n lock">사외이사 6인 · 명단은 이사회 사무국에서 열람</span></li></ul></li>`:`<li><span class="n lock">임원 조직 · 열람 권한이 없습니다</span></li>`;
- return `<div class="ph"><h1>조직도</h1></div><div class="card"><ul class="tree" style="border:0;padding:0">${exec}<li><span class="n"><b>용지개발본부</b> 9F</span><ul class="tree"><li><span class="n">용지개발1담당 · 용지1~3팀</span></li><li><span class="n">용지개발2담당 · 용지4~6팀</span></li><li><span class="n">용지개발3담당</span><ul class="tree"><li><span class="n">용지7팀</span><ul class="tree"><li><span class="n">문서우 · 팀장</span></li><li><span class="n">차도희 · 대리</span></li><li><span class="n">강재하 · 사원</span></li><li><span class="n">서이원 · 사원 ${A==='emp'?'<span class="pill">본인</span>':'<span class="pill r">계정 연동됨</span>'}</span></li></ul></li><li><span class="n">용지8팀</span></li><li><span class="n">용지9팀</span></li></ul></li></ul></li><li><span class="n">경영지원본부 · 재경본부 · 기획조정실 · 메디컬센터 (4~8F)</span></li><li><span class="n lock">B6 이하 · 조직 정보 없음</span></li></ul></div>`}
+function org(){const M=A==='mes';
+ const box=(t,sub,items,o={})=>`<div class="ob ${o.cls||''}"><div class="oh"><b>${t}</b>${sub?`<span>${sub}</span>`:''}${o.tag?`<em class="pill ${o.tagc||''}">${o.tag}</em>`:''}</div>${items&&items.length?`<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}</div>`;
+ const lock=t=>`<span class="lk">${t}</span>`;
+ const top=`<div class="otop">
+  ${box('대표이사',M?'■̦̜̳̮̓͊́■̫̘̠■̭̯̥ · 33F':'33F',M?['대외: 재직 중, 외부 업무만 하지 않음','실제: 공석. 인장은 비서실장이 관리','한도 초과 결재는 대표 결재로 수렴']:[lock('상세 정보 열람 권한이 없습니다')],{cls:'dark'})}
+  ${box('대표이사 비서실','33F',M?['비서실장 (정체 표기 불가)','회사의 의사를 집행']:[lock('열람 권한이 없습니다')],{cls:'dark'})}
+  ${box('이사회','사내 5 · 사외 6',M?['경영총괄 · 이사회 의장 직무','재무총괄','전략총괄 · 윤사현','건설·인프라총괄 · 어비스 E&C 대표 겸직','사내이사 · 메시아 <span class="pill">본인</span>','사외이사 6인 · 명단은 이사회 사무국 열람']:[lock('임원 명단 열람 권한이 없습니다')])}
+  ${box('감사위원회','사외이사 중심',['감사실'])}
+ </div>`;
+ const div=[
+  box('경영지원본부','10~30F',['인사총무','홍보·대외협력','이사회 사무국'],M?{tag:'경영총괄'}:{}),
+  box('재경본부','10~30F',['재무·회계·세무·자금','법무·리스크','어비스 AMC 관리'],M?{tag:'재무총괄'}:{}),
+  box('기획조정실','31F',M?['경영계획·예산 편성','임원 인사 검증','전략·M&A','결함지 지가 변동 예측','차명 SPC 관리','3담당 현장 보고 필터링','비공식 감찰 별동 조직 · 윤사현 직할']:['경영계획·예산','전략·M&A',lock('그 외 업무 비공개')],M?{tag:'전략총괄'}:{}),
+  box('일반 사업부서','10~30F',['부동산PF운용','분양','공시'])
+ ].join('');
+ const team=(n,members)=>`<li><b>${n}</b>${members?`<span>${members}</span>`:''}</li>`;
+ const yj=`<section class="ob big"><div class="oh"><b>용지개발본부</b><span>9F · 대표이사 직속</span><em class="pill r">보안 B</em></div>
+  <p class="sm" style="margin:2px 0 12px">회사의 존재 이유인 코어 확보 조직.${M?' 대표 공석 동안 이사들이 담당별 인사 추천권과 예산으로 영향력을 나눠 가짐. 예산 편성은 윤사현, 집행은 재무총괄, 인사 확정과 한도 초과 사안은 대표 결재.':''}</p>
+  <div class="ycols">
+   <div class="yc"><div class="yh">용지개발1담당${M?'<em class="pill k">추천 재무총괄</em>':''}</div><p class="sm">신도시 대규모 부지 확보</p><ul>${team('용지1팀')}${team('용지2팀')}${team('용지3팀')}</ul></div>
+   <div class="yc"><div class="yh">용지개발2담당${M?'<em class="pill k">추천 건설총괄</em>':''}</div><p class="sm">정부 발주 SOC·지하고속철 인프라 관통</p><ul>${team('용지4팀')}${team('용지5팀')}${team('용지6팀')}</ul></div>
+   <div class="yc me3"><div class="yh">용지개발3담당${M?'<em class="pill k">추천 윤사현</em>':''}</div><p class="sm">특수 결함·도심 흉가·정부 마찰 전담</p><ul><li class="t7"><b>용지7팀</b><span>문서우 팀장 · 차도희 대리 · 강재하 사원 · 서이원 사원 ${M?'<em class="pill r">계정 연동됨</em>':'<em class="pill">본인</em>'}</span></li>${team('용지8팀')}${team('용지9팀')}</ul></div>
+  </div>
+  <div class="ycols two">
+   <div class="yc"><div class="yh">기획분석담당</div><p class="sm">연구소 연계 데이터 라인</p><ul>${team('분석1·2·3팀')}${team('현장계측지원팀')}</ul></div>
+   <div class="yc"><div class="yh">특수업무지원담당${M?'<em class="pill k">재무총괄 라인</em>':''}</div><p class="sm">정화·보상·대관</p><ul>${team('현장환경정화팀')}${team('토지보상·대관팀')}${team('대민대외협력팀')}</ul></div>
+  </div>
+ </section>`;
+ const out=`<div class="obot">
+  ${box('본사 부설연구소','별도 부지',M?['연구소장 · 미등기 임원, 이사회 배석','코어 수율 분석·정제','특수 장비·차폐 보구 개발','메시아 생체·영기 데이터 관제',lock('극비 연구 1건 · 표기 불가')]:['연구소장 · 미등기 임원','코어 수율 분석·정제','특수 장비·차폐 보구 개발'])}
+  ${box('계열사·관계 법인','',['어비스 E&C · 건설·인프라 자회사','어비스 AMC · 위탁관리 리츠 운용','어비스 복지재단 · 공익법인 (계열사 아님)'])}
+  ${box('B6 이하','',[lock('조직 정보 없음')],{cls:'void'})}
+ </div>`;
+ return `<div class="ph"><div><h1>조직도</h1><span class="sm">${M?'사내이사 권한으로 전체 조직을 표시합니다.':'사원 권한 · 일부 조직은 표시되지 않습니다.'}</span></div><a class="btn" href="#floors" style="text-decoration:none">층별 안내</a></div>${top}<div class="odiv">${div}</div>${yj}${out}`}
+function floors(){const M=A==='mes';
+ const F=[['33F','대표이사실 · 비서실 · 이사회실','EX',M?'비서실 호출 시':'불가'],['32F','사내이사 집무실 · 33F·지하 직통 EV','S',M?'가능':'불가'],['31F','기획조정실','A',M?'가능':'불가'],['10–30F','일반 부서 · 계열사','일반','가능'],['9F','용지개발본부 · 에어샤워 부스','B','가능'],['4–8F','어비스 메디컬센터','일반',M?'가능 (8F 포함)':'가능 (8F 제외)'],['2–3F','컨벤션 홀 · 투자 설명회장','일반','가능'],['1F','메인 로비 · 보안 안내 데스크','일반','가능'],['B1','수영장 · 피트니스 · 그랜드 홀 발코니','일반','가능'],['B2','그랜드 홀 · 임원 주차장','일반','가능'],['B3','일반 주차장 · 화물 하역장','일반','가능'],['B4','특수 물자 보급창 · 차폐 테스트 필드','B','가능 (불출 서류 지참)'],['B5','코어 중앙 접수처 · 특수 분석실','A','접수 창구만'],['B6','수직 갱도','S',M?'가능 (전용 EV)':'불가'],['B7','코어 극저온 수장고','EX',M?'가능 (전용 EV)':'불가']];
+ const cls={EX:'ex',S:'s',A:'a',B:'b','일반':'n'};
+ return `<div class="ph"><div><h1>층별 안내 · 종로 본사 타워</h1><span class="sm">지상 33층 · 지하 7층</span></div><a class="btn" href="#org" style="text-decoration:none">조직도</a></div>
+ <div class="fl2"><div class="bld" aria-hidden="true">${F.map(f=>`<i class="${cls[f[2]]}${f[0]==='1F'?' gnd':''}" title="${f[0]}"></i>`).join('')}<i class="ex unk"></i></div>
+ <div class="card" style="padding:6px 16px"><table class="stack"><thead><tr><th>층</th><th>시설</th><th>보안 등급</th><th>내 출입 권한</th></tr></thead><tbody>${F.map(f=>`<tr><td><b>${f[0]}</b></td><td>${f[1]}</td><td><span class="sg ${cls[f[2]]}">${f[2]}</span></td><td class="${/불가/.test(f[3])?'no':''}">${f[3]}</td></tr>`).join('')}<tr class="ghost"><td><b>B8</b></td><td>등록된 시설 없음</td><td><span class="sg ex">—</span></td><td>${M?'(기록 삭제됨)':'엘리베이터 버튼 없음'}</td></tr></tbody></table></div></div>`}
+
 function meal(){return `<div class="ph"><h1>주간 식단</h1><span class="sm">B1 직원식당</span></div><div class="card"><table class="stack"><thead><tr><th>요일</th><th>중식 11:30~13:00</th><th>석식 17:30~19:00</th></tr></thead><tbody>${MEAL.map((m,i)=>`<tr${i===dow?' style="background:var(--acs)"':''}><td><b>${dayN[i]}</b></td><td>${m[0]}</td><td>${m[1]}</td></tr>`).join('')}</tbody></table></div><div class="card" style="margin-top:16px"><h2>B5 현장 복귀자 식당</h2><p style="margin:0">흰죽, 소금. 운영 시간 없음.</p><p class="sm" style="margin:8px 0 0">현장에서 돌아온 뒤 첫 식사는 반드시 이곳에서 하십시오. 현장에서 무언가를 먹었다면 이 식당의 죽도 먹지 마십시오.</p></div>`}
 function hr(){const p=P[A];return `<div class="ph"><h1>인사·근태</h1></div><div class="grid"><section class="card c7"><h2>내 정보</h2><dl class="kv"><dt>이름</dt><dd>${p.name}${A==='mes'?' <span class="sm">(본명 표시 불가)</span>':''}</dd><dt>소속</dt><dd>${p.full}</dd><dt>직급</dt><dd>${p.rank}</dd><dt>사번</dt><dd>${p.id}</dd><dt>${A==='emp'?'입사일':'취임일'}</dt><dd>${p.join}</dd><dt>계정 생성일</dt><dd>${p.made}</dd>${A==='mes'?'<dt>이전 사용자</dt><dd class="sm">기록이 삭제되었습니다</dd>':''}</dl></section>
  <section class="card c5"><h2>${A==='emp'?'휴가':'계약'}</h2>${A==='emp'?'<p style="margin:0">잔여 연차 <b>0일</b> · 월차 <b>1일</b></p><p class="sm">입사 1년 미만</p>':'<p style="margin:0">근로계약 (특약 포함)</p><p class="sm">특약 원문은 비서실에 보관되어 있습니다. 사본은 발급하지 않습니다.</p>'}</section>
  <section class="card c12"><h2>신청·발급</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cert">${A==='emp'?'재직증명서 발급':'경력증명서 발급'}</button><button class="btn" id="quit" style="color:var(--red)">${A==='emp'?'퇴사 신청':'사임 신청'}</button></div><p class="sm" id="certMsg" style="margin:10px 0 0"></p></section></div>`}
-const V={home,approval,board,calendar,org,meal,hr};
+const V={home,approval,board,calendar,org,floors,meal,hr};
 function modal(t,b,acts){$('#mT').textContent=t;$('#mB').innerHTML=b;$('#mA').innerHTML='';for(const a of acts){const x=document.createElement('button');x.className='btn'+(a.p?' p':'');x.textContent=a.l;if(a.dis)x.disabled=true,x.style.opacity=.4;x.onclick=()=>{if(a.f)a.f();else close()};$('#mA').append(x)}$('#modal').style.display='grid';$('#mA button').focus()}
 function close(){$('#modal').style.display='none'}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -272,7 +341,7 @@ $('#swM').addEventListener('click',()=>{if(A==='mes')return;modal('계정 전환
 $('#bell').addEventListener('click',e=>{e.stopPropagation();const n=$('#noti');n.style.display=n.style.display==='block'?'none':'block';$('#bcnt').textContent='0'});
 document.addEventListener('click',e=>{if(!e.target.closest('#noti'))$('#noti').style.display='none';if(!e.target.closest('.search'))$('#sres').style.display='none'});
 /* 검색 */
-const SR=[[/퇴사|사임|그만/,'이 단어는 사내에서 사용하지 않습니다.'],[/삼연|三淵|1953|창립/,'[연혁] 1953 삼연토건 창립 기록 · 열람 권한이 없습니다.'],[/메시아/,()=>A==='mes'?'본인입니다.':'검색 결과 1건 · 사내이사 메시아 (32F) · 열람 권한이 없습니다.'],[/서이원/,()=>A==='mes'?'검색 결과 2건. 두 계정 모두 본인입니다.':'용지7팀 서이원 사원 (본인)'],[/윤사현/,'전략총괄 윤사현 · 31F 기획조정실'],[/B8|비8|지하 ?8/i,'B8에 해당하는 층이 없습니다. 그래도 내려가시겠습니까?'],[/철원|삼부연|기우제/,'[결재 대기] 福地 10 11번째 후보지 사전 검토의 건 · 관련 문서 1건'],[/대표|그분/,'■̦̜̳■̫̘■̭̯ · 대표이사 · 33F']];
+const SR=[[/퇴사|사임|그만/,'이 단어는 사내에서 사용하지 않습니다.'],[/삼연|三淵|1953|창립/,'[연혁] 1953 삼연토건 창립 기록 · 열람 권한이 없습니다.'],[/메시아/,()=>A==='mes'?'본인입니다.':'검색 결과 1건 · 사내이사 메시아 (32F) · 열람 권한이 없습니다.'],[/서이원/,()=>A==='mes'?'검색 결과 2건. 두 계정 모두 본인입니다.':'용지7팀 서이원 사원 (본인)'],[/윤사현/,'전략총괄 윤사현 · 31F 기획조정실'],[/B8|비8|지하 ?8/i,'B8에 해당하는 층이 없습니다. 그래도 내려가시겠습니까?'],[/철원|삼부연|기우제/,'[결재 대기] 福地 10 11번째 후보지 사전 검토의 건 · 관련 문서 1건'],[/조직도|층별|본사/,'메뉴의 조직도 · 층별 안내를 이용하십시오.'],[/대표|그분/,'■̦̜̳■̫̘■̭̯ · 대표이사 · 33F']];
 $('#q').addEventListener('input',e=>{const v=e.target.value.trim(),box=$('#sres');if(!v){box.style.display='none';return}let r=null;for(const [re,t] of SR)if(re.test(v)){r=typeof t==='function'?t():t;break}box.textContent=r||('‘'+v+'’에 대한 검색 결과가 없습니다.');box.style.display='block'});
 /* 시계 */
 const ck=$('#clock');const tick=()=>{const d=new Date();ck.textContent=ymd(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+(A==='mes'&&d.getSeconds()%13===0?' · 33F':'')};tick();setInterval(tick,1000);
